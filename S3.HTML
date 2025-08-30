@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SESSION ONE</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e6ccff, #ccffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    video {
+      max-width: 80%;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+    }
+
+    .back-button {
+      background: #7d66ff;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+    }
+    
+    .back-button:hover {
+      background: #ff33cc;
+      transform: scale(1.1);
+    }
+
+    /* كونتينر التقييم */
+    .rate-session {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 20px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+
+    .rate-session h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .rate-buttons button {
+      background: #7d66ff;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      margin: 0 5px;
+      font-size: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .rate-buttons button:hover {
+      background: #ff33cc;
+      transform: scale(1.1);
+    }
+
+    .rate-buttons button.selected {
+      background: #ff33cc;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #333;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+   <h1>💜 SESSION THREE 💜</h1>
+    
+   <video controls>
+     <source src="S3.MP4" type="video/mp4">
+   </video>
+
+   <!-- التقييم فوق زرار الرجوع -->
+   <section class="rate-session">
+     <h2>Rate Our Session</h2>
+     <div class="rate-buttons">
+       <button>1</button>
+       <button>2</button>
+       <button>3</button>
+       <button>4</button>
+       <button>5</button>
+     </div>
+     <div id="result"></div>
+   </section>
+
+   <a href="AIIIIIIIIIII.HTML" class="back-button">⬅ BACK TO HOME</a>
+
+   <script>
+  const buttons = document.querySelectorAll(".rate-buttons button");
+  const result = document.getElementById("result");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      result.textContent = `You rated this session ${btn.textContent}/5`;
+    });
+  });
+</script>
+
+</body>
+</html>
